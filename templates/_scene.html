@@ -1,0 +1,116 @@
+{# Превью внутри «экрана» девайса; data-scrub — ключи для JS #}
+{% set id = animation.id %}
+{% if id == "slide-up" %}
+<div class="pu ph">
+  <div class="pu-c" data-scrub="card0" style="height:52px;border-radius:12px;background:#e8ff47"></div>
+  <div class="pu-c" data-scrub="card1" style="height:52px;border-radius:12px;background:#1a1a1a"></div>
+  <div class="pu-c" data-scrub="card2" style="height:52px;border-radius:12px;background:#1a1a1a"></div>
+</div>
+{% elif id == "scale-pop" %}
+<div class="pu ph center">
+  <div class="pu-ic" data-scrub="pop0">♥</div>
+  <div class="pu-ic" data-scrub="pop1">★</div>
+  <div class="pu-ic" data-scrub="pop2">↑</div>
+</div>
+{% elif id == "fade-blur" %}
+<div class="pu ph dark">
+  <div class="pu-fb" data-scrub="card">
+    <div class="pu-sq"></div>
+    <div class="pu-l1"></div>
+    <div class="pu-l2"></div>
+    <div class="pu-bt">Continue</div>
+  </div>
+</div>
+{% elif id == "skeleton" %}
+<div class="pu ph">
+  <div class="sk-row">
+    <div class="sk-av"></div>
+    <div class="sk-t">
+      <div class="sk-l1"></div>
+      <div class="sk-l2"></div>
+    </div>
+  </div>
+  <div class="sk-bar" data-scrub="sk"></div>
+  <div class="sk-l w80"></div>
+  <div class="sk-l w60"></div>
+  <div class="sk-l w70"></div>
+</div>
+{% elif id == "bottom-sheet" %}
+<div class="pu ph dark rel">
+  <div class="bs-over" data-scrub="overlay">
+    <div class="bs-sh" data-scrub="sheet">
+      <div class="bs-h"></div>
+      <div class="bs-r">Share</div>
+      <div class="bs-r">Copy link</div>
+      <div class="bs-r">Save</div>
+      <div class="bs-r r">Report</div>
+    </div>
+  </div>
+</div>
+{% elif id == "stagger-list" %}
+<div class="pu ph">
+  <div class="st" data-scrub="item0"><i></i><span>Design</span></div>
+  <div class="st" data-scrub="item1"><i></i><span>Prototype</span></div>
+  <div class="st" data-scrub="item2"><i></i><span>Handoff</span></div>
+  <div class="st" data-scrub="item3"><i></i><span>Launch</span></div>
+</div>
+{% elif id == "flip-card" %}
+<div class="pu ph fl">
+  <div class="fl-st">
+    <div class="fl-in" data-scrub="flipRoot">
+      <div class="fl-f">Front</div>
+      <div class="fl-b">Back</div>
+    </div>
+  </div>
+</div>
+{% elif id == "zoom-center" %}
+<div class="pu ph center">
+  <div class="zcard" data-scrub="zoom"><div class="z1"></div><div class="z2"></div></div>
+</div>
+{% elif id == "crossfade" %}
+<div class="pu ph rel">
+  <div class="cfa" data-scrub="cfa">A</div>
+  <div class="cfb" data-scrub="cfb">B</div>
+</div>
+{% elif id == "ripple-tap" %}
+<div class="pu ph center rel">
+  <div class="rip" data-scrub="rip"></div>
+</div>
+{% elif id == "toggle-switch" %}
+<div class="pu ph center">
+  <div class="tog" data-scrub="track">
+    <div class="t-k" data-scrub="thumb"></div>
+  </div>
+</div>
+{% elif id == "like-heart" %}
+<div class="pu ph rel center like">
+  {% for i in range(6) %}<b class="pt" data-scrub="pt{{ i }}"></b>{% endfor %}
+  <span data-scrub="heart">♥</span>
+</div>
+{% elif id == "progress-bar" %}
+<div class="pu ph pr">
+  <div class="pr-b"><i data-scrub="fill" style="width:0%"></i></div>
+</div>
+{% elif id == "typing-dots" %}
+<div class="pu ph center dark">
+  <span class="td" data-scrub="d0"></span>
+  <span class="td" data-scrub="d1"></span>
+  <span class="td" data-scrub="d2"></span>
+</div>
+{% elif id == "circular-spinner" %}
+<div class="pu ph center">
+  <div class="sp" data-scrub="spin"></div>
+</div>
+{% elif id == "parallax-reveal" %}
+<div class="pu ph rel dark pxl">
+  <div class="pxb" data-scrub="plxBack"></div>
+  <div class="pxf" data-scrub="plxFore">Content rides above a slower layer.</div>
+</div>
+{% elif id == "sticky-header-shrink" %}
+<div class="pu ph dark stky">
+  <div class="stk" data-scrub="stkHead">Sticky</div>
+  <p class="stk-b">Scroll is simulated: scrub the zone to shrink the header.</p>
+</div>
+{% else %}
+  <p class="pu">Unknown: {{ id }}</p>
+{% endif %}

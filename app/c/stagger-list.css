@@ -1,0 +1,5 @@
+@keyframes staggerIn {
+  from { transform: translateX(-20px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+.item { animation: staggerIn 0.4s ease forwards; }

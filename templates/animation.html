@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ animation.name }} · animpreview</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{ animation.description|e }}" />
+    <link rel="stylesheet" href="/static/css/app.css" />
+  </head>
+  <body
+    class="ap-root"
+    data-anim-id="{{ animation.id }}"
+    data-duration="{{ animation.timing.duration }}"
+  >
+    <header class="ap-h">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div class="ap-logo" aria-hidden="true"></div>
+        <strong style="font-size: 15px">animpreview</strong>
+      </div>
+      <div class="d-bt" id="dev-bt">
+        <button type="button" data-d="iphone" class="on">iPhone</button>
+        <button type="button" data-d="android">Android</button>
+        <button type="button" data-d="macbook">MacBook</button>
+      </div>
+    </header>
+    <div class="ap-row">
+      <aside class="ap-side">
+        <input
+          class="sr"
+          type="search"
+          id="q"
+          placeholder="Search…"
+          autocomplete="off"
+        />
+        <div class="ap-cat" id="cat-btns">
+          <b class="on" data-cat="All">All</b>
+          <b data-cat="Transitions">Transitions</b>
+          <b data-cat="Micro">Micro</b>
+          <b data-cat="Loading">Loading</b>
+          <b data-cat="Scroll">Scroll</b>
+        </div>
+        <ul class="ap-list" id="an-list" style="list-style: none; margin: 0; padding: 0">
+          {% for a in animations %}
+            <li
+              data-cat="{{ a.category }}"
+              data-n="{{ a.name|e }}"
+              data-id="{{ a.id }}"
+            >
+              <a
+                class="an-link{% if a.id == animation.id %} on current{% endif %}"
+                href="/animations/{{ a.id }}"
+                >{{ a.name }}<small>{{ a.category }}</small></a
+              >
+            </li>
+          {% endfor %}
+        </ul>
+      </aside>
+      <main class="ap-main">
+        <div class="ap-grid" aria-hidden="true"></div>
+        <div class="ap-sz">
+          <div class="d-on" id="scrub-host" style="position: relative; flex: 1; min-height: 0">
+            <div id="device-wrap" class="d-wrap" style="width: 100%; height: 100%; min-height: 0">
+              <div
+                class="iphone-outer d-active"
+                data-shell="iphone"
+                id="d-iphone"
+                style="display: flex; max-height: 100%"
+              >
+                <div
+                  class="scr"
+                  id="iphone-screen"
+                  style="display: flex; flex-direction: column; min-height: 0; max-height: 100%"
+                >
+                  <div class="is-top"></div>
+                  <div
+                    id="host-iphone"
+                    class="is-body"
+                    style="flex: 1; min-height: 0; display: flex; flex-direction: column"
+                  >
+                    <div
+                      id="scene-movable"
+                      class="is-body"
+                      style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column"
+                    >
+                      {% include "_scene.html" %}
+                    </div>
+                    <div id="iphone-bar"></div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="android-outer"
+                data-shell="android"
+                id="d-android"
+                style="display: none; max-height: 100%"
+              >
+                <div
+                  class="as"
+                  style="display: flex; flex-direction: column; min-height: 0; max-height: 100%; width: 100%"
+                >
+                  <div id="android-cam" aria-hidden="true"></div>
+                  <div
+                    id="host-android"
+                    class="is-body"
+                    style="flex: 1; min-height: 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column"
+                  ></div>
+                  <div id="android-bar"></div>
+                </div>
+              </div>
+              <div
+                class="mbook-outer"
+                data-shell="macbook"
+                id="d-mbook"
+                style="display: none; width: 100%; max-width: 100%; flex: 0 0 auto; align-items: center; flex-direction: column"
+              >
+                <div
+                  id="mb"
+                  class="d-on"
+                  style="max-width: 28.5rem; width: 100%; max-height: 50vh; margin: 0 auto; display: flex; flex-direction: column; min-height: 0"
+                >
+                  <div id="mbt">
+                    <span style="background: #ff5f57"></span
+                    ><span style="background: #febc2e"></span
+                    ><span style="background: #28c840"></span>
+                    <div
+                      style="flex: 1; height: 0.1rem; background: #1a1a1a1a; margin: 0 0.1rem; border-radius: 0.05rem"
+                    ></div>
+                  </div>
+                  <div
+                    id="mbs"
+                    style="flex: 1; min-height: 0; min-width: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; background: #0a0a0a"
+                  >
+                    <div
+                      id="host-mbook"
+                      class="is-body"
+                      style="flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden"
+                    ></div>
+                  </div>
+                </div>
+                <b id="mbb" aria-hidden="true"></b><b id="mbe" aria-hidden="true"></b>
+              </div>
+            </div>
+            <div id="scrub-ov" aria-label="Scrub"></div>
+          </div>
+          <div class="ap-ctrl">
+            <button type="button" id="replay" class="btn-rp">↺ Replay</button>
+            <span class="vsep"></span>
+            <div id="spd">
+              <button class="s" type="button" data-s="0.5">0.5×</button>
+              <button class="s on" type="button" data-s="1">1×</button>
+              <button class="s" type="button" data-s="1.5">1.5×</button>
+              <button class="s" type="button" data-s="2">2×</button>
+            </div>
+            <span class="vsep"></span>
+            <span class="pct" id="pct">0%</span>
+          </div>
+        </div>
+      </main>
+      <aside class="ap-rg">
+        <div class="t">Selected</div>
+        <div class="hrow">
+          <h2>{{ animation.name }}</h2>
+          <button type="button" class="shr" id="share">Share</button>
+        </div>
+        <p>{{ animation.description }}</p>
+        <span class="badge">{{ animation.category }}</span>
+        <div class="t">Timing</div>
+        <div class="tm">
+          <div>
+            <div class="t sm">Duration</div>
+            <div class="tval">{{ animation.timing.duration }}ms</div>
+          </div>
+          <div>
+            <div class="t sm">Easing</div>
+            <div class="tval">Custom</div>
+          </div>
+        </div>
+        <div class="t">CSS Code</div>
+        <div class="codeh">
+          <button type="button" class="shr cpy" id="copy-css">Copy</button>
+          <div
+            class="hili"
+            style="clear: right; max-height: 12rem; overflow: auto; padding-top: 0.2rem"
+          >
+            {{ code_html|safe }}
+          </div>
+        </div>
+        <p class="ft">← → · Space · drag to scrub</p>
+      </aside>
+    </div>
+    <textarea
+      id="raw-css"
+      readonly
+      style="position: absolute; left: -99rem; width: 0; height: 0; opacity: 0"
+    >{{ animation.css|e }}</textarea
+    >
+    <script type="application/json" id="an-json">
+      {{ animations_json|safe }}
+    </script
+    >
+    <script type="text/javascript" src="/static/js/preview.js" defer></script
+    >
+  </body>
+</html>

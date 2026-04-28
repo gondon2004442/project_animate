@@ -1,0 +1,6 @@
+@keyframes scalePop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.92); }
+  100% { transform: scale(1.06); }
+}
+.btn:active { animation: scalePop 0.3s ease forwards; }
